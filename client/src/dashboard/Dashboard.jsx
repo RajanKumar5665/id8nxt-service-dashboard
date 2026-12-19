@@ -1,95 +1,10 @@
-import React, { useEffect, useState } from "react";
-import { createRoot } from "react-dom/client";
+import React, { useState } from "react";
+import UsageFilters from "./UsageFilters.jsx";
+import UsageTrend from "./UsageTrend.jsx";
 import { selectRows, summarize } from "./metrics.js";
-import "./style.css";
+import { number, compact, pct, dateLabel, usd } from "./format.js";
 
-const number = (n) => n.toLocaleString("en-US");
-const compact = (n) =>
-  Intl.NumberFormat("en-US", {
-    notation: "compact",
-    maximumFractionDigits: 2,
-  }).format(n);
-const pct = (n) => (n === null ? "—" : (n * 100).toFixed(2) + "%");
-const dateLabel = (day) =>
-  new Date(day + "T00:00:00Z").toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    timeZone: "UTC",
-  });
-const usd = (n) =>
-  n === null
-    ? "—"
-    : n.toLocaleString("en-US", { style: "currency", currency: "USD" });
-function Trend({ days, from, to }) {
-  const observed = new Map(days);
-  const calendar = [];
-  for (
-    let day = new Date(from + "T00:00:00Z");
-    day <= new Date(to + "T00:00:00Z");
-    day.setUTCDate(day.getUTCDate() + 1)
-  ) {
-    const key = day.toISOString().slice(0, 10);
-    calendar.push([key, observed.get(key)]);
-  }
-  const peak = Math.max(1, ...days.map((d) => d[1]));
-  return (
-    <section className="panel trend">
-      <div className="panelhead">
-        <h2>Usage trend</h2>
-        <span>
-          <i /> Daily requests
-        </span>
-      </div>
-      <div className="plot">
-        <div className="scale">
-          {[peak, peak / 2, 0].map((n, i) => (
-            <span key={i}>{compact(n)}</span>
-          ))}
-        </div>
-        <div className="bars">
-          {calendar.map(([day, value]) => (
-            <div
-              className="slot"
-              key={day}
-              title={
-                dateLabel(day) +
-                " · " +
-                (value === undefined
-                  ? "No observation"
-                  : number(value) + " requests")
-              }
-            >
-              <div
-                style={{
-                  height:
-                    value === undefined
-                      ? "0"
-                      : Math.max(1, (value / peak) * 100) + "%",
-                }}
-              />
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="axis">
-        <span>{dateLabel(from)}</span>
-        {from !== to && <span>{dateLabel(to)}</span>}
-      </div>
-      <details>
-        <summary>Daily values</summary>
-        <ul>
-          {calendar.map(([d, v]) => (
-            <li key={d}>
-              {dateLabel(d)} ·{" "}
-              {v === undefined ? "No observation" : number(v) + " requests"}
-            </li>
-          ))}
-        </ul>
-      </details>
-    </section>
-  );
-}
-function Dashboard({ data }) {
+export default function Dashboard({ data }) {
   const { rows, audit } = data;
   const start = rows[0]?.date,
     end = rows.at(-1)?.date;
@@ -122,45 +37,7 @@ function Dashboard({ data }) {
             </p>
           )}
         </div>
-        <form className="filters" onSubmit={(e) => e.preventDefault()}>
-          <label>
-            Service
-            <select
-              aria-label="Service"
-              value={filters.service}
-              onChange={(e) => update("service", e.target.value)}
-            >
-              <option value="">All services</option>
-              {services.map((s) => (
-                <option key={s}>{s}</option>
-              ))}
-            </select>
-          </label>
-          {["from", "to"].map((k) => (
-            <label key={k}>
-              {k === "from" ? "From" : "Through"}
-              <input
-                type="date"
-                min={start}
-                max={end}
-                value={filters[k] ?? ""}
-                onChange={(e) => update(k, e.target.value)}
-              />
-            </label>
-          ))}
-          <label>
-            Search
-            <input
-              placeholder="Service or region"
-              type="search"
-              value={filters.search}
-              onChange={(e) => update("search", e.target.value)}
-            />
-          </label>
-          <button type="button" onClick={() => setFilters(defaults)}>
-            Reset
-          </button>
-        </form>
+        <UsageFilters services={services} start={start} end={end} filters={filters} update={update} reset={() => setFilters(defaults)} />
         <div className="grid gap-4 md:grid-cols-3">
           {[
             [
@@ -185,7 +62,7 @@ function Dashboard({ data }) {
         {result.length ? (
           <>
             <div className="analysis">
-              <Trend days={m.days} from={viewStart} to={viewEnd} />
+              <UsageTrend days={m.days} from={viewStart} to={viewEnd} />
               <aside>
                 <p className="eyebrow">RELIABILITY INSIGHT</p>
                 <h2>{top.rate === null ? "No traffic observed" : top.name}</h2>
@@ -265,31 +142,3 @@ function Dashboard({ data }) {
     </>
   );
 }
-function App() {
-  const [data, setData] = useState(null),
-    [error, setError] = useState(false);
-  useEffect(() => {
-    fetch("/api/usage")
-      .then((r) => {
-        if (!r.ok) throw Error();
-        return r.json();
-      })
-      .then(setData)
-      .catch(() => setError(true));
-  }, []);
-  if (!data)
-    return (
-      <main className="wrap empty" role="status">
-        {error ? (
-          <>
-            <h1>Usage data unavailable</h1>
-            <button onClick={() => location.reload()}>Retry</button>
-          </>
-        ) : (
-          "Loading service usage…"
-        )}
-      </main>
-    );
-  return <Dashboard data={data} />;
-}
-createRoot(document.getElementById("root")).render(<App />);

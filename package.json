@@ -6,7 +6,7 @@
     "test": "node --test",
     "start": "vite build && node server/index.js",
     "build": "vite build",
-    "prestart": "node server/prepare.js"
+    "prestart": "node scripts/prepare.js"
   },
   "type": "module",
   "dependencies": {

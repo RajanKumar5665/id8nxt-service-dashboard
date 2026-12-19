@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { clean } from "./clean.js";
-import { selectRows, summarize } from "../src/metrics.js";
+import { clean } from "../server/usage/clean.js";
+import { selectRows, summarize } from "../client/src/dashboard/metrics.js";
 
 const sample = {
   date: "2026-10-01",
@@ -63,7 +63,7 @@ test("filters intersect with inclusive boundaries and rates use traffic weights"
 test("assessment snapshot reconciles with the audited baseline", () => {
   const data = clean(
     JSON.parse(
-      readFileSync(new URL("../data/service-usage.json", import.meta.url)),
+      readFileSync(new URL("../server/data/service-usage.json", import.meta.url)),
     ),
   );
   assert.deepEqual(data.audit, {

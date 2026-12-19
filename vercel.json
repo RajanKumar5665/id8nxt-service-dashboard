@@ -1,1 +1,9 @@
-{"framework":"vite","functions":{"api/usage.js":{"includeFiles":"data/service-usage.json"}}}
+{
+  "framework": "vite",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/usage.js": {
+      "includeFiles": "server/data/service-usage.json"
+    }
+  }
+}
