@@ -1,1 +1,1 @@
-export default { content: ['./index.html', './src/**/*.jsx'] };
+export default { content: ["./index.html", "./src/**/*.jsx"] };
