@@ -34,10 +34,9 @@ server/
   data/               Original assessment JSON
   tests/              Data cleaning, filter and KPI tests
   scripts/            First-launch dependency installation
-api/usage.js          Vercel deployment adapter
 ```
 
-Run npm commands from the repository root. Vite builds the client into `client/dist/`. Express serves that directory locally; Vercel serves it alongside the API function.
+Run npm commands from the repository root. The client and server each own their package manifest, lockfile and installed dependencies. The root scripts coordinate the two packages. Vite builds the client into `client/dist/`. Express serves that directory locally; Vercel serves the client build and routes API requests to server/app.js.
 
 ## Data audit
 

@@ -1,1 +1,1 @@
-export default { plugins: { tailwindcss: { config: "./client/tailwind.config.js" } } };
+export default { plugins: { tailwindcss: {} } };

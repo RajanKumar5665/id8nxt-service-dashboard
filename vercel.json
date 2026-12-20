@@ -1,9 +1,31 @@
 {
-  "framework": "vite",
-  "outputDirectory": "client/dist",
-  "functions": {
-    "api/usage.js": {
-      "includeFiles": "server/data/service-usage.json"
+  "version": 2,
+  "builds": [
+    {
+      "src": "client/package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    },
+    {
+      "src": "server/app.js",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "server/data/service-usage.json"
+        ]
+      }
     }
-  }
+  ],
+  "routes": [
+    {
+      "src": "/api/usage/?$",
+      "dest": "/server/app.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/client/$1"
+    }
+  ]
 }
