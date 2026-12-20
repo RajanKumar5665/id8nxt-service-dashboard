@@ -2,7 +2,7 @@ import React from "react";
 
 export default function UsageFilters({ services, start, end, filters, update, reset }) {
   return (
-    <form className="filters" onSubmit={(e) => e.preventDefault()}>
+    <form className="mb-5 grid grid-cols-2 items-end gap-3 min-[761px]:grid-cols-[1.1fr_1fr_1fr_1.3fr_auto]" onSubmit={(e) => e.preventDefault()}>
       <label>
         Service
         <select
@@ -37,7 +37,7 @@ export default function UsageFilters({ services, start, end, filters, update, re
           onChange={(e) => update("search", e.target.value)}
         />
       </label>
-      <button type="button" onClick={reset}>
+      <button className="max-[760px]:justify-self-start" type="button" onClick={reset}>
         Reset
       </button>
     </form>

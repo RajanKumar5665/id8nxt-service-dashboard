@@ -1,10 +1,10 @@
 import React, { useState } from "react";
-import UsageFilters from "./UsageFilters.jsx";
-import UsageTrend from "./UsageTrend.jsx";
-import { selectRows, summarize } from "./metrics.js";
-import { number, compact, pct, dateLabel, usd } from "./format.js";
+import UsageFilters from "../components/UsageFilters.jsx";
+import UsageTrend from "../components/UsageTrend.jsx";
+import { selectRows, summarize } from "../utils/metrics.js";
+import { number, compact, pct, dateLabel, usd } from "../utils/format.js";
 
-export default function Dashboard({ data }) {
+export default function DashboardPage({ data }) {
   const { rows, audit } = data;
   const start = rows[0]?.date,
     end = rows.at(-1)?.date;
@@ -61,7 +61,7 @@ export default function Dashboard({ data }) {
         </div>
         {result.length ? (
           <>
-            <div className="analysis">
+            <div className="my-[18px] grid gap-4 min-[761px]:grid-cols-[2.25fr_1fr]">
               <UsageTrend days={m.days} from={viewStart} to={viewEnd} />
               <aside>
                 <p className="eyebrow">RELIABILITY INSIGHT</p>
@@ -84,7 +84,7 @@ export default function Dashboard({ data }) {
                 <h2>Service breakdown</h2>
                 <span>{m.ranked.length} services</span>
               </div>
-              <div className="scroll">
+              <div className="overflow-x-auto">
                 <table>
                   <thead>
                     <tr>

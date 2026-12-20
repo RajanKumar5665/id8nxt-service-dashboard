@@ -1,6 +1,6 @@
 {
   "framework": "vite",
-  "outputDirectory": "dist",
+  "outputDirectory": "client/dist",
   "functions": {
     "api/usage.js": {
       "includeFiles": "server/data/service-usage.json"

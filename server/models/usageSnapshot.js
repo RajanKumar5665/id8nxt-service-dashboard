@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { clean } from "./clean.js";
+import { clean } from "../services/cleanUsage.js";
 
 export const usageSnapshot = clean(
   JSON.parse(

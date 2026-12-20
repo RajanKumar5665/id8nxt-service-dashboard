@@ -4,9 +4,9 @@
   "description": "Daily service usage and reliability dashboard",
   "scripts": {
     "test": "node --test",
-    "start": "vite build && node server/index.js",
-    "build": "vite build",
-    "prestart": "node scripts/prepare.js"
+    "start": "vite build client --config client/vite.config.js && node server/index.js",
+    "build": "vite build client --config client/vite.config.js",
+    "prestart": "node server/scripts/prepare.js"
   },
   "type": "module",
   "dependencies": {

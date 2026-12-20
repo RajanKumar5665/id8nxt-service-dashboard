@@ -1,18 +1,9 @@
-import React, { useEffect, useState } from "react";
-import Dashboard from "./dashboard/Dashboard.jsx";
+import React from "react";
+import DashboardPage from "./pages/DashboardPage.jsx";
+import { useUsage } from "./hooks/useUsage.js";
 
 export default function App() {
-  const [data, setData] = useState(null),
-    [error, setError] = useState(false);
-  useEffect(() => {
-    fetch("/api/usage")
-      .then((r) => {
-        if (!r.ok) throw Error();
-        return r.json();
-      })
-      .then(setData)
-      .catch(() => setError(true));
-  }, []);
+  const { data, error } = useUsage();
   if (!data)
     return (
       <main className="wrap empty" role="status">
@@ -26,5 +17,5 @@ export default function App() {
         )}
       </main>
     );
-  return <Dashboard data={data} />;
+  return <DashboardPage data={data} />;
 }

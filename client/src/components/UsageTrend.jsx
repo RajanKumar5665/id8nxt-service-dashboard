@@ -1,5 +1,5 @@
 import React from "react";
-import { number, compact, dateLabel } from "./format.js";
+import { number, compact, dateLabel } from "../utils/format.js";
 
 export default function UsageTrend({ days, from, to }) {
   const observed = new Map(days);

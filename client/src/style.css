@@ -86,13 +86,6 @@ h2 {
   color: #587066;
   font-weight: 400;
 }
-.filters {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr 1fr 1.3fr auto;
-  gap: 12px;
-  align-items: end;
-  margin-bottom: 20px;
-}
 label {
   display: grid;
   gap: 4px;
@@ -152,12 +145,6 @@ summary,
 footer {
   font-size: 12px;
   color: #576c62;
-}
-.analysis {
-  display: grid;
-  grid-template-columns: 2.25fr 1fr;
-  gap: 16px;
-  margin: 18px 0;
 }
 .panel,
 aside {
@@ -241,9 +228,6 @@ aside div {
   padding-top: 12px;
   border-top: 1px solid #b6c9ac;
 }
-.scroll {
-  overflow-x: auto;
-}
 table {
   width: 100%;
   border-collapse: collapse;
@@ -279,15 +263,6 @@ footer p {
   margin-top: 18px;
 }
 @media (max-width: 760px) {
-  .filters {
-    grid-template-columns: 1fr 1fr;
-  }
-  .analysis {
-    grid-template-columns: 1fr;
-  }
-  .filters button {
-    justify-self: start;
-  }
   .intro {
     align-items: start;
   }

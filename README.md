@@ -19,20 +19,25 @@ client/
   index.html
   src/
     main.jsx          React entry point
-    App.jsx           API request, loading and error states
-    dashboard/        Dashboard, filters, trend chart, metrics and formatting
+    App.jsx           Application loading and error states
+    pages/            Dashboard screen and filter state
+    components/       Service filters and usage trend chart
+    hooks/            API request lifecycle
+    utils/            Metrics and formatting
     style.css         Dashboard styles
 server/
   app.js              Express app and GET /api/usage
   index.js            Local HTTP listener
-  usage/              Input validation, deduplication and snapshot loading
+  routes/             Express router for GET /api/usage
+  models/             Loads the usage snapshot
+  services/           Input validation and deduplication
   data/               Original assessment JSON
-api/usage.js          Vercel entry point for the same Express app
-tests/                Data cleaning, filter and KPI tests
-scripts/              First-launch dependency installation
+  tests/              Data cleaning, filter and KPI tests
+  scripts/            First-launch dependency installation
+api/usage.js          Vercel deployment adapter
 ```
 
-Run npm commands from the repository root. Vite builds the client into `dist/`. Express serves that directory locally; Vercel serves it alongside the API function.
+Run npm commands from the repository root. Vite builds the client into `client/dist/`. Express serves that directory locally; Vercel serves it alongside the API function.
 
 ## Data audit
 
@@ -49,7 +54,7 @@ The provided JSON contains 241 rows. The observation key is (calendar date, norm
 
 ## Architecture and calculations
 
-- Express loads the fixed input once at startup. `server/usage/clean.js` validates rows, groups canonical records, removes repeats and excludes conflicting groups independent of input order. `GET /api/usage` returns `{ rows, audit }` with normalized records and full-snapshot quality counts.
+- Express loads the fixed input once at startup. `server/services/cleanUsage.js` validates rows, groups canonical records, removes repeats and excludes conflicting groups independent of input order. `GET /api/usage` returns `{ rows, audit }` with normalized records and full-snapshot quality counts.
 - React fetches the snapshot once. Service, inclusive dates, and case-insensitive service/region search intersect. Every KPI, chart bar, table row and reliability insight uses that same selection. The quality disclosure describes the complete snapshot.
 - Total requests = sum of observed requests (44,133,921). Error rate = total errors / total requests (167,073 / 44,133,921 = 0.38%). A busy service therefore contributes proportionally. Zero traffic yields an undefined rate.
 - Known spend sums reported USD costs in integer cents ($16,616.27 from 237 priced records). Unknown prices stay visible through the coverage count.
